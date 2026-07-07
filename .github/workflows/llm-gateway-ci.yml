@@ -1,0 +1,33 @@
+name: LLM Gateway CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    name: Test LLM Gateway
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: python -m pip install -e "llm-gateway[dev]"
+
+      - name: Run tests
+        working-directory: llm-gateway
+        run: python -m pytest
+
+      - name: Compile source
+        working-directory: llm-gateway
+        run: python -m compileall -q src
